@@ -101,16 +101,26 @@ Expected: 200 / 301 / 404 / 200, `content-encoding: gzip` on HTML,
 
 ## Staging
 
-Not provisioned. Recommended shape when it is:
+Provisioned alongside production, same build.
 
 | | |
 |---|---|
 | Hostname | `staging.villaparaisomarbella.com` |
 | Origin | `/srv/propertyvault/sites/staging.villaparaisomarbella.com` |
-| Protection | Caddy `basic_auth`, plus `header X-Robots-Tag "noindex, nofollow"` |
+| Protection | Caddy `basic_auth` (user `villa`) + `X-Robots-Tag: noindex, nofollow, noarchive` |
 
-Keep `site:` in `astro.config.mjs` pointing at production so canonicals stay
-correct on staging.
+The Basic auth password is held outside this repository. To rotate it:
+
+```bash
+docker exec propertyvault_caddy caddy hash-password --plaintext 'new-password'
+```
+
+then replace the hash in the `basic_auth` block and
+`docker restart propertyvault_caddy`.
+
+Staging needs its own `A` record (`staging` → `168.231.115.19`, proxied)
+before Caddy can obtain a certificate. `site:` in `astro.config.mjs` stays
+pointing at production so canonicals are correct on both.
 
 ## Rollback
 
