@@ -1,0 +1,298 @@
+[
+  {
+    "reference": "VP-001",
+    "title": "Villa Paraíso",
+    "slug": "",
+    "price": "3700000",
+    "location": "El Paraíso · New Golden Mile · Marbella",
+    "details": [
+      {
+        "label": "INT",
+        "value": "430"
+      },
+      {
+        "label": "BEDS",
+        "value": "4"
+      },
+      {
+        "label": "BATHS",
+        "value": "4"
+      }
+    ],
+    "url": "https://villaparaisomarbella.com/",
+    "price_from": false,
+    "tag": "",
+    "gallery": [
+      {
+        "full": "https://villaparaisomarbella.com/media/vp005-2000.webp",
+        "alt": "The villa and its pool seen from the garden, framed by palms",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp005-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp014-2000.webp",
+        "alt": "Living room with full-height glass and sea views",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp014-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp016-2000.webp",
+        "alt": "Living and dining area with a timber slat wall",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp016-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp035-2000.webp",
+        "alt": "Living room with a media wall",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp035-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp003-2000.webp",
+        "alt": "Entrance hall with a bonsai and a glass wall to the gym",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp003-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp020-2000.webp",
+        "alt": "Floating staircase to the master suite",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp020-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp034-2000.webp",
+        "alt": "Kitchen island open to the pool terrace",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp034-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp036-2000.webp",
+        "alt": "Kitchen island with the dining area and pool beyond",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp036-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp022-2000.webp",
+        "alt": "Master bedroom with terrace access",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp022-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp021-2000.webp",
+        "alt": "Walk-in dressing room in the master suite",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp021-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp017-2000.webp",
+        "alt": "Bedroom opening onto the terrace, with sea views",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp017-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp018-2000.webp",
+        "alt": "Bedroom with framed artwork and garden outlook",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp018-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp025-2000.webp",
+        "alt": "Bedroom with a large artwork and terrace doors",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp025-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp024-2000.webp",
+        "alt": "Freestanding bath with sea views",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp024-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp015-2000.webp",
+        "alt": "Guest bathroom finished in dark stone",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp015-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp023-2000.webp",
+        "alt": "The 15-metre heated pool and the lawn beyond",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp023-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp011-2000.webp",
+        "alt": "Sun loungers on the pool terrace",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp011-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp013-2000.webp",
+        "alt": "The pool surrounded by palms, with outdoor seating",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp013-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp012-2000.webp",
+        "alt": "Covered outdoor dining area with a green sofa",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp012-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp019-2000.webp",
+        "alt": "Pool terrace seen from the house, with lounge chairs",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp019-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp006-2000.webp",
+        "alt": "Aerial view of Villa Paraíso at golden hour, with the coast beyond",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp006-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp009-2000.webp",
+        "alt": "The white facade across the front lawn",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp009-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp010-2000.webp",
+        "alt": "Villa Paraíso and its pool in the afternoon sun",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp010-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp002-2000.webp",
+        "alt": "Aerial view of the villa and its pool at dusk",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp002-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp004-2000.webp",
+        "alt": "Aerial view of the roof, pool and lawns",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp004-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp028-2000.webp",
+        "alt": "Courtyard with a bonsai and full-height glazing",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp028-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp031-2000.webp",
+        "alt": "Passage beside the house beneath a pergola",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp031-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp032-2000.webp",
+        "alt": "Mature palms in the garden",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp032-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp037-2000.webp",
+        "alt": "The garden looking out over the neighbouring palms",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp037-640.webp"
+          }
+        }
+      },
+      {
+        "full": "https://villaparaisomarbella.com/media/vp038-2000.webp",
+        "alt": "The white facade and mature palms",
+        "variants": {
+          "small": {
+            "url": "https://villaparaisomarbella.com/media/vp038-640.webp"
+          }
+        }
+      }
+    ]
+  }
+]

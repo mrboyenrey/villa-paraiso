@@ -1,0 +1,22 @@
+---
+import { property } from "../data/property";
+
+const isHome = Astro.url.pathname === "/";
+---
+
+<footer class="bg-black text-paper">
+  <div class="relative overflow-hidden">
+    <div class="shell flex items-center justify-end pt-10">
+      <a
+        href={isHome ? "#top" : "/"}
+        class="t-label-s mb-3 shrink-0 text-chalk/50 hover:text-orange">Back to top ↑</a
+      >
+    </div>
+    <p
+      class="t-display-xl whitespace-nowrap px-[var(--gutter)] pb-2 font-display leading-[0.8] text-paper/10"
+      aria-hidden="true"
+    >
+      {property.name}
+    </p>
+  </div>
+</footer>

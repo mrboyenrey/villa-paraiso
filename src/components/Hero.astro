@@ -1,0 +1,209 @@
+---
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { heroSlides, property, media, srcset } from "../data/property";
+
+const heroWidths = [640, 1280, 2000, 2560];
+
+/** The tour is an enhancement: only referenced once Max's footage is in place. */
+const hasFilm = existsSync(path.join(process.cwd(), "public", "media", "tour.mp4"));
+---
+
+<section id="top" class="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-ink">
+  <div class="absolute inset-0">
+    {
+      heroSlides.map((slide, i) => (
+        <img
+          src={media(slide.slug, 2000)}
+          srcset={srcset(slide.slug, heroWidths)}
+          sizes="100vw"
+          alt={i === 0 ? slide.alt : ""}
+          width="2000"
+          height="1333"
+          class:list={["hero-slide absolute inset-0 h-full w-full object-cover", { "is-active": i === 0 }]}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchpriority={i === 0 ? "high" : "auto"}
+          decoding={i === 0 ? "sync" : "async"}
+          aria-hidden={i === 0 ? "false" : "true"}
+        />
+      ))
+    }
+    {
+      hasFilm && (
+        <video
+          id="hero-video"
+          class="hero-video absolute inset-0 h-full w-full object-cover"
+          muted
+          loop
+          playsinline
+          preload="none"
+          aria-hidden="true"
+          tabindex="-1"
+        />
+      )
+    }
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/40"></div>
+    <div
+      class="pointer-events-none absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-black/55 to-transparent"
+    >
+    </div>
+  </div>
+
+  <div class="shell relative flex h-full flex-col justify-end pb-14 text-paper lg:pb-20">
+    <p class="t-label-m hero-in mb-6 opacity-90" style="--in-delay:0ms">
+      {property.locationLine}
+    </p>
+
+    <h1 class="t-display-xl hero-in max-w-[15ch] font-display" style="--in-delay:120ms">
+      {property.name}
+    </h1>
+
+    <div
+      class="hero-in mt-10 flex flex-col gap-6 border-t border-white/25 pt-6 md:flex-row md:items-center md:justify-between"
+      style="--in-delay:260ms"
+    >
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-1 t-label-m">
+        {
+          property.heroSpecs.map((item, i) => (
+            <>
+              {i > 0 && (
+                <li aria-hidden="true" class="hidden opacity-40 sm:block">
+                  /
+                </li>
+              )}
+              <li>{item}</li>
+            </>
+          ))
+        }
+      </ul>
+
+      <p class="t-label-m shrink-0">
+        <span class="opacity-70">{property.priceQualifier}</span>
+        <span class="ml-2">{property.price}</span>
+      </p>
+    </div>
+  </div>
+
+  <a
+    href="#residence"
+    class="absolute bottom-6 right-[var(--gutter)] hidden items-center gap-3 text-paper/80 transition-colors hover:text-paper lg:flex"
+    aria-label="Scroll to the residence"
+  >
+    <span class="t-label-s">Scroll</span>
+    <span class="block h-10 w-px bg-current opacity-60"></span>
+  </a>
+</section>
+
+<style>
+  .hero-slide {
+    opacity: 0;
+    transition: opacity 1600ms ease-in-out;
+    will-change: opacity, transform;
+  }
+  .hero-slide.is-active {
+    opacity: 1;
+    animation: hero-zoom 9000ms ease-out forwards;
+  }
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  .hero-in {
+    animation: hero-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(320ms + var(--in-delay, 0ms));
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-slide.is-active {
+      animation: none;
+    }
+    .hero-slide {
+      transition: none;
+    }
+    .hero-in {
+      animation: none;
+    }
+    .hero-video {
+      display: none;
+    }
+  }
+
+  .hero-video {
+    opacity: 0;
+    transition: opacity 1200ms ease-in-out;
+  }
+  .hero-video.is-ready {
+    opacity: 1;
+  }
+  @media (max-width: 1023px) {
+    .hero-video {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const slides = Array.from(document.querySelectorAll<HTMLElement>(".hero-slide"));
+  const video = document.getElementById("hero-video") as HTMLVideoElement | null;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let timer: number | undefined;
+  const stopSlideshow = () => {
+    if (timer) window.clearInterval(timer);
+    timer = undefined;
+  };
+
+  if (slides.length > 1 && !reduced) {
+    let index = 0;
+
+    const show = (next: number) => {
+      slides[index].classList.remove("is-active");
+      slides[index].setAttribute("aria-hidden", "true");
+      index = next % slides.length;
+      slides[index].classList.add("is-active");
+      slides[index].setAttribute("aria-hidden", "false");
+    };
+
+    timer = window.setInterval(() => show(index + 1), 6000);
+  }
+
+  // The tour is an enhancement: if it cannot play, the photographs carry the hero.
+  const connection = (navigator as unknown as { connection?: { saveData?: boolean } }).connection;
+  const allowVideo =
+    video && window.innerWidth >= 1024 && !reduced && connection?.saveData !== true;
+
+  if (allowVideo) {
+    video.src = "/media/tour.mp4";
+    video.addEventListener(
+      "canplay",
+      () => {
+        video.classList.add("is-ready");
+        void video.play().catch(() => {});
+        stopSlideshow();
+      },
+      { once: true },
+    );
+    video.load();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!video || !video.classList.contains("is-ready")) return;
+    if (document.hidden) video.pause();
+    else void video.play().catch(() => {});
+  });
+</script>

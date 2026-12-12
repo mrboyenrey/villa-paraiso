@@ -1,0 +1,38 @@
+---
+import { media, srcset } from "../data/property";
+---
+
+<section class="bg-paper">
+  <div class="grid grid-cols-1 lg:grid-cols-12">
+    <div class="lg:col-span-7" data-reveal>
+      <img
+        src={media("vp022", 2000)}
+        srcset={srcset("vp022")}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        alt="Master bedroom on the first floor, opening onto its own terrace"
+        width="2000"
+        height="1333"
+        class="h-[62vw] w-full object-cover lg:h-full lg:min-h-[560px]"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <div class="lg:col-span-5 lg:flex lg:items-center">
+      <div class="shell w-full py-14 lg:py-24 lg:pl-16 lg:pr-0">
+        <p class="t-label-m mb-7 text-ink/70" data-reveal>The Master Suite</p>
+        <h2 class="t-display-l max-w-[16ch] font-display" data-reveal style="--reveal-delay:80ms">
+          A floor of its own.
+        </h2>
+        <p class="t-body-l mt-8 max-w-[46ch] text-ink/75" data-reveal style="--reveal-delay:140ms">
+          The master suite takes up the whole of the first floor — sea views, a freestanding bath, a
+          walk-in dressing room and a terrace of its own.
+        </p>
+        <p class="t-body-m mt-6 max-w-[46ch] text-ink/60" data-reveal style="--reveal-delay:190ms">
+          Three further bedrooms sit on the ground floor, opening toward the pool terrace and the
+          lawn.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

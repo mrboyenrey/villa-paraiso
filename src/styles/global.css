@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   The Only Standard — design tokens
+   Extracted from the Figma variables (TOS / Color, TOS / Spacing + Geometry,
+   TOS / Typography) rather than eyeballed from screenshots.
+--------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/inter-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/inter-500-normal.woff2") format("woff2");
+}
+
+@theme {
+  /* Primitives */
+  --color-paper: #f7f1e5;
+  --color-ink: #1f1612;
+  --color-muted: #67625b;
+  --color-stone: #c4baa8;
+  --color-chalk: #e7e0d4;
+  --color-sand: #f7de9c;
+  --color-orange: #e85c24;
+  --color-cobalt: #081f5c;
+  --color-royal: #064098;
+  --color-olive: #1a2f1a;
+  --color-chocolate: #3e2116;
+  --color-lila: #c9badf;
+  --color-black: #0b0b0b;
+
+  /* Semantic */
+  --color-canvas: var(--color-paper);
+  --color-hairline: var(--color-stone);
+
+  /* Spacing scale */
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 28px;
+  --spacing-2xl: 32px;
+  --spacing-3xl: 40px;
+  --spacing-4xl: 56px;
+  --spacing-5xl: 64px;
+  --spacing-6xl: 80px;
+  --spacing-7xl: 96px;
+  --spacing-8xl: 120px;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --radius-none: 0px;
+}
+
+@layer base {
+  :root {
+    --gutter: 20px;
+    --max-content: 1328px;
+    --nav-h: 72px;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --gutter: 56px;
+      --nav-h: 88px;
+    }
+  }
+
+  * {
+    border-radius: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--nav-h);
+  }
+
+  ::selection {
+    background: var(--color-orange);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Type scale — mirrors the 17 live text styles in the Figma file.
+   Mobile value first, desktop value from the Desktop style.
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .t-display-xl,
+  .t-display-l,
+  .t-display-m,
+  .t-display-s {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+
+  /* Display/XL — desktop 97/108 -2px, mobile 70/78 -2px */
+  .t-display-xl {
+    font-size: 70px;
+    line-height: 78px;
+    letter-spacing: -2px;
+  }
+  /* Display/L — desktop 72/83 -2px, mobile 55/62 -2px */
+  .t-display-l {
+    font-size: 55px;
+    line-height: 62px;
+    letter-spacing: -2px;
+  }
+  /* Display/M — desktop 53/54, mobile 43/45 */
+  .t-display-m {
+    font-size: 43px;
+    line-height: 45px;
+  }
+  /* Display/S — desktop 39/44, mobile 34/40 */
+  .t-display-s {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  @media (min-width: 1024px) {
+    .t-display-xl {
+      font-size: 97px;
+      line-height: 108px;
+    }
+    .t-display-l {
+      font-size: 72px;
+      line-height: 83px;
+    }
+    .t-display-m {
+      font-size: 53px;
+      line-height: 54px;
+    }
+    .t-display-s {
+      font-size: 39px;
+      line-height: 44px;
+    }
+  }
+
+  /* Body/L 17/26 -0.5px */
+  .t-body-l {
+    font-size: 17px;
+    line-height: 26px;
+    letter-spacing: -0.5px;
+  }
+  /* Body/M 15/24 -0.5px */
+  .t-body-m {
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+  }
+  /* Body/S 13/24 -0.5px */
+  .t-body-s {
+    font-size: 13px;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  /* Buttons — Inter Medium, tracking 1.2px, uppercase */
+  .t-button-l {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .t-button-m {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .t-button-s {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* Eyebrow labels — Inter Medium, uppercase, generous tracking */
+  .t-label-l {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .t-label-m {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+  .t-label-s {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 10px;
+    line-height: 18px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  /* Layout helpers */
+  .shell {
+    width: 100%;
+    max-width: calc(var(--max-content) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    box-sizing: border-box;
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-stone);
+  }
+}
+
+/* Reveal-on-scroll — the hidden state only applies once JS is confirmed. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

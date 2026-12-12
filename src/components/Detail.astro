@@ -1,0 +1,32 @@
+---
+import { highlights } from "../data/property";
+---
+
+<section class="bg-paper py-16 lg:py-28">
+  <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-3">
+      <p class="t-label-m text-muted lg:sticky lg:top-28" data-reveal>In Detail</p>
+    </div>
+
+    <div class="lg:col-span-9">
+      <h2 class="t-display-l max-w-[20ch] font-display" data-reveal>What comes with it.</h2>
+
+      <ul class="mt-12 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+        {
+          highlights.map((highlight, i) => (
+            <li
+              class="flex items-baseline gap-6 border-t border-stone py-5"
+              data-reveal
+              style={`--reveal-delay:${Math.min(i * 40, 280)}ms`}
+            >
+              <span class="t-label-s w-7 shrink-0 text-muted">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span class="t-body-l">{highlight}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

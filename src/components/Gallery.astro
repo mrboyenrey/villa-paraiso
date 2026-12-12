@@ -1,0 +1,188 @@
+---
+import { gallery, categories, media, srcset } from "../data/property";
+---
+
+<section id="gallery" class="bg-paper py-16 text-ink lg:py-24">
+  <div class="shell">
+    <div class="flex flex-col gap-10 border-b border-stone pb-8 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2 class="t-display-l max-w-[18ch] font-display" data-reveal style="--reveal-delay:80ms">
+          The Gallery
+        </h2>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-x-6 gap-y-3"
+        role="group"
+        aria-label="Filter gallery by room"
+        data-reveal
+        style="--reveal-delay:140ms"
+      >
+        <button
+          type="button"
+          class="t-label-m border-b border-ink pb-1 transition-opacity hover:opacity-70"
+          data-filter="all"
+          aria-pressed="true">All</button
+        >
+        {
+          categories.map((category) => (
+            <button
+              type="button"
+              class="t-label-m border-b border-transparent pb-1 text-muted transition-colors hover:text-ink"
+              data-filter={category}
+              aria-pressed="false"
+            >
+              {category}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <p class="t-label-s mt-5 text-muted">
+      <span id="gallery-count">{gallery.length}</span> photographs
+    </p>
+
+    <ul id="gallery-grid" class="mt-px grid grid-cols-2 gap-px bg-stone md:grid-cols-3">
+      {
+        gallery.map((item, i) => (
+          <li data-category={item.category} class="bg-paper">
+            <button
+              type="button"
+              class="group relative block w-full overflow-hidden"
+              data-lightbox-index={i}
+              aria-label={`Open image: ${item.alt}`}
+            >
+              <img
+                src={media(item.slug, 1280)}
+                srcset={srcset(item.slug)}
+                sizes="(min-width: 768px) 33vw, 50vw"
+                alt={item.alt}
+                width="1280"
+                height="853"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="t-label-s absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/55 to-transparent px-4 pb-3 pt-10 text-chalk opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                {item.category}
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<dialog
+  id="lightbox"
+  class="h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-chalk backdrop:bg-black/95"
+  aria-label="Gallery image viewer"
+>
+  <div class="flex h-full min-h-0 flex-col">
+    <div class="flex items-center justify-between px-5 py-4">
+      <p class="t-label-s text-chalk/70"><span id="lightbox-counter"></span></p>
+      <button type="button" id="lightbox-close" class="t-label-m text-chalk/80 hover:text-chalk">
+        Close
+      </button>
+    </div>
+
+    <div class="relative flex min-h-0 flex-1 items-center justify-center px-4 pb-4">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="t-label-m absolute left-3 z-10 px-3 py-6 text-chalk/70 hover:text-chalk"
+        aria-label="Previous image">←</button
+      >
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="h-full w-full object-contain"
+        decoding="async"
+      />
+      <button
+        type="button"
+        id="lightbox-next"
+        class="t-label-m absolute right-3 z-10 px-3 py-6 text-chalk/70 hover:text-chalk"
+        aria-label="Next image">→</button
+      >
+    </div>
+
+    <p id="lightbox-caption" class="t-label-s px-5 pb-6 text-center text-chalk/60"></p>
+  </div>
+</dialog>
+
+<script>
+  const grid = document.getElementById("gallery-grid") as HTMLElement;
+  const items = Array.from(grid.querySelectorAll<HTMLElement>("li"));
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+  const countEl = document.getElementById("gallery-count") as HTMLElement;
+  const dialog = document.getElementById("lightbox") as HTMLDialogElement;
+  const img = document.getElementById("lightbox-img") as HTMLImageElement;
+  const caption = document.getElementById("lightbox-caption") as HTMLElement;
+  const counter = document.getElementById("lightbox-counter") as HTMLElement;
+
+  let visible: HTMLElement[] = items.slice();
+  let current = 0;
+
+  const applyFilter = (filter: string) => {
+    visible = [];
+    for (const li of items) {
+      const match = filter === "all" || li.dataset.category === filter;
+      li.hidden = !match;
+      if (match) visible.push(li);
+    }
+    countEl.textContent = String(visible.length);
+    for (const button of filters) {
+      const on = button.dataset.filter === filter;
+      button.setAttribute("aria-pressed", String(on));
+      button.classList.toggle("border-ink", on);
+      button.classList.toggle("border-transparent", !on);
+      button.classList.toggle("text-ink", on);
+      button.classList.toggle("text-muted", !on);
+    }
+  };
+
+  filters.forEach((button) =>
+    button.addEventListener("click", () => applyFilter(button.dataset.filter ?? "all")),
+  );
+
+  const render = () => {
+    const li = visible[current];
+    if (!li) return;
+    const thumb = li.querySelector("img") as HTMLImageElement;
+    const large = thumb.src.replace(/-\d+\.webp$/, "-2000.webp");
+    img.src = large;
+    img.alt = thumb.alt;
+    caption.textContent = li.dataset.category ?? "";
+    counter.textContent = `${current + 1} / ${visible.length}`;
+  };
+
+  const step = (delta: number) => {
+    current = (current + delta + visible.length) % visible.length;
+    render();
+  };
+
+  grid.addEventListener("click", (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-lightbox-index]");
+    if (!button) return;
+    const li = button.closest("li") as HTMLElement;
+    current = visible.indexOf(li);
+    if (current < 0) current = 0;
+    render();
+    dialog.showModal();
+  });
+
+  document.getElementById("lightbox-prev")!.addEventListener("click", () => step(-1));
+  document.getElementById("lightbox-next")!.addEventListener("click", () => step(1));
+  document.getElementById("lightbox-close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") step(1);
+    if (event.key === "ArrowLeft") step(-1);
+  });
+</script>

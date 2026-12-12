@@ -1,0 +1,126 @@
+---
+import { property } from "../data/property";
+
+// Anchors must survive on subpages such as /video, where #residence does not exist.
+const isHome = Astro.url.pathname === "/";
+const at = (hash: string) => (isHome ? hash : `/${hash}`);
+
+const links = [
+  { href: at("#residence"), label: "The Residence" },
+  { href: at("#gallery"), label: "Gallery" },
+  { href: "/video/", label: "Video" },
+  { href: at("#location"), label: "Location" },
+];
+---
+
+<header
+  id="site-header"
+  data-solid={isHome ? "false" : "true"}
+  class:list={[
+    "fixed inset-x-0 top-0 z-50 text-paper transition-[background-color,border-color,color,padding] duration-500",
+    { "is-solid": !isHome },
+  ]}
+>
+  <div class="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
+    <nav aria-label="Primary" class="hidden flex-1 items-center gap-8 lg:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="t-label-m whitespace-nowrap opacity-90 transition-opacity hover:opacity-100"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden flex-1 items-center justify-end gap-8 lg:flex">
+      <span class="t-label-m whitespace-nowrap opacity-90">{property.price}</span>
+    </div>
+
+    <button
+      id="menu-toggle"
+      class="t-label-m flex items-center gap-2.5 whitespace-nowrap lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span id="menu-label">Menu</span>
+      <span class="flex h-3 w-5 flex-col justify-between" aria-hidden="true">
+        <span class="block h-px w-full bg-current"></span>
+        <span class="block h-px w-full bg-current"></span>
+        <span class="block h-px w-full bg-current"></span>
+      </span>
+    </button>
+  </div>
+</header>
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-40 hidden bg-ink px-[var(--gutter)] pt-[calc(var(--nav-h)+40px)] text-paper lg:hidden"
+>
+  <nav aria-label="Mobile" class="flex flex-col">
+    {
+      links.map((link) => (
+        <a href={link.href} class="t-display-s border-b border-white/15 py-5 font-display">
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <p class="t-label-m mt-8 text-chalk/70">{property.price} · {property.priceQualifier}</p>
+</div>
+
+<style>
+  #site-header.is-solid {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-stone);
+  }
+  #mobile-menu:not(.hidden) {
+    display: block;
+  }
+
+  /* Hamburger becomes an X while the menu is open */
+  #menu-toggle span > span {
+    transition: transform 260ms ease, opacity 200ms ease;
+  }
+  #menu-toggle[aria-expanded="true"] span > span:nth-child(1) {
+    transform: translateY(5.5px) rotate(45deg);
+  }
+  #menu-toggle[aria-expanded="true"] span > span:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-toggle[aria-expanded="true"] span > span:nth-child(3) {
+    transform: translateY(-5.5px) rotate(-45deg);
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header")!;
+  // Subpages have no hero, so the header starts solid instead of transparent.
+  const solidFromTop = header.dataset.solid === "true";
+  const onScroll = () =>
+    header.classList.toggle("is-solid", solidFromTop || window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const toggle = document.getElementById("menu-toggle")!;
+  const menu = document.getElementById("mobile-menu")!;
+  const label = document.getElementById("menu-label")!;
+
+  const setMenu = (open: boolean) => {
+    menu.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    label.textContent = open ? "Close" : "Menu";
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+
+  toggle.addEventListener("click", () =>
+    setMenu(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+</script>

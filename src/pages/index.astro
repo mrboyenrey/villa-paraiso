@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Intro from "../components/Intro.astro";
+import Feature from "../components/Feature.astro";
+import Gallery from "../components/Gallery.astro";
+import Detail from "../components/Detail.astro";
+import Plans from "../components/Plans.astro";
+import Location from "../components/Location.astro";
+import Enquiry from "../components/Enquiry.astro";
+import Footer from "../components/Footer.astro";
+import { site, property } from "../data/property";
+
+const title = `${property.name} — ${property.development}, ${property.complex} | ${property.town}`;
+---
+
+<Base title={title} description={site.description}>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Intro />
+    <Feature />
+    <Gallery />
+    <Detail />
+    <Location />
+    <Plans />
+    <Enquiry />
+  </main>
+  <Footer />
+</Base>

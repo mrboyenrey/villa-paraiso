@@ -1,0 +1,162 @@
+---
+import { existsSync } from "node:fs";
+import path from "node:path";
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { property, media, srcset, filmStills, heroSlides, gallery } from "../data/property";
+
+const title = `The Film — ${property.name} | ${property.development}, ${property.town}`;
+const description = `A short film of ${property.name}, a four-bedroom villa in ${property.development} on the New Golden Mile.`;
+
+/**
+ * Max's property video is still being edited. Drop it in at
+ * public/media/tour.mp4 and this page switches to the film on the next build —
+ * no template changes needed. Until then the stills sequence carries it.
+ */
+const hasFilm = existsSync(path.join(process.cwd(), "public", "media", "tour.mp4"));
+
+const stills = filmStills.map((slug) => {
+  const match = [...gallery, ...heroSlides].find((item) => item.slug === slug);
+  return { slug, alt: match?.alt ?? property.name };
+});
+---
+
+<Base title={title} description={description}>
+  <Nav />
+
+  <main id="main" class="pt-[var(--nav-h)]">
+    <section class="bg-paper py-16 lg:py-24">
+      <div class="shell">
+        <p class="t-label-m text-muted">The Film</p>
+        <h1 class="t-display-l mt-5 max-w-[18ch] font-display">{property.name}</h1>
+        <p class="t-body-l mt-8 max-w-[52ch] text-muted">
+          A walk through the villa, its terraces, the pool and the garden at {property.development}.
+        </p>
+      </div>
+
+      <div class="shell mt-12 lg:mt-16">
+        <figure class="m-0">
+          {
+            hasFilm ? (
+              <video
+                class="block w-full bg-black"
+                controls
+                playsinline
+                preload="metadata"
+                poster={media("vp006", 2000)}
+                width="1920"
+                height="1080"
+              >
+                <source src="/media/tour.mp4" type="video/mp4" />
+                <p class="t-body-m">
+                  Your browser cannot play this film.{" "}
+                  <a class="underline" href="/media/tour.mp4">
+                    Download it instead
+                  </a>.
+                </p>
+              </video>
+            ) : (
+              <div
+                id="film"
+                class="relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[16/9]"
+                aria-label={`Stills sequence of ${property.name}`}
+                role="img"
+              >
+                {stills.map((still, i) => (
+                  <img
+                    src={media(still.slug, 2000)}
+                    srcset={srcset(still.slug, [1280, 2000, 2560])}
+                    sizes="100vw"
+                    alt={i === 0 ? still.alt : ""}
+                    width="2000"
+                    height="1125"
+                    class:list={[
+                      "film-still absolute inset-0 h-full w-full object-cover",
+                      { "is-active": i === 0, "pan-b": i % 2 === 1 },
+                    ]}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding={i === 0 ? "sync" : "async"}
+                    aria-hidden={i === 0 ? "false" : "true"}
+                  />
+                ))}
+              </div>
+            )
+          }
+
+          <figcaption class="t-label-s mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-muted">
+            <span>{property.locationLine}</span>
+            <span>{property.bedrooms} bedrooms · {property.bathrooms} bathrooms</span>
+            {!hasFilm && <span class="text-muted/70">Stills — the film is in production</span>}
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="shell mt-14 flex flex-wrap items-center gap-6">
+        <a
+          href="/#residence"
+          class="t-button-s border border-ink px-6 py-3 transition-colors hover:bg-ink hover:text-paper"
+        >
+          The Residence
+        </a>
+        <a href="/#gallery" class="t-label-m text-muted transition-colors hover:text-ink"
+          >Gallery &rarr;</a
+        >
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .film-still {
+    opacity: 0;
+    transition: opacity 1500ms ease-in-out;
+    will-change: opacity, transform;
+    transform-origin: 50% 50%;
+  }
+  .film-still.pan-b {
+    transform-origin: 35% 45%;
+  }
+  .film-still.is-active {
+    opacity: 1;
+    animation: film-ken 7200ms ease-out forwards;
+  }
+  @keyframes film-ken {
+    from {
+      transform: scale(1.03);
+    }
+    to {
+      transform: scale(1.14);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-still {
+      transition: none;
+    }
+    .film-still.is-active {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const frames = Array.from(document.querySelectorAll<HTMLElement>(".film-still"));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (frames.length > 1 && !reduced) {
+    let index = 0;
+    window.setInterval(() => {
+      frames[index].classList.remove("is-active");
+      frames[index].setAttribute("aria-hidden", "true");
+      index = (index + 1) % frames.length;
+      const frame = frames[index];
+      frame.classList.remove("is-active");
+      // Restart the zoom from its opening scale on every pass.
+      void frame.offsetWidth;
+      frame.classList.add("is-active");
+      frame.setAttribute("aria-hidden", "false");
+    }, 7400);
+  }
+</script>

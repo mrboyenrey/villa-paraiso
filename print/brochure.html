@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Villa Paraíso — Brochure</title>
+    <style>
+      @font-face {
+        font-family: "Instrument Serif";
+        font-style: normal;
+        font-weight: 400;
+        src: url("../public/fonts/instrument-serif-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400;
+        src: url("../public/fonts/inter-400-normal.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 500;
+        src: url("../public/fonts/inter-500-normal.woff2") format("woff2");
+      }
+
+      :root {
+        --paper: #f7f1e5;
+        --ink: #1f1612;
+        --muted: #67625b;
+        --stone: #c4baa8;
+        --sand: #f7de9c;
+        --orange: #e85c24;
+        --black: #0b0b0b;
+      }
+
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        border-radius: 0;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: "Inter", sans-serif;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+        background: var(--paper);
+      }
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .pad {
+        padding: 0 22mm;
+      }
+
+      .eyebrow {
+        font-family: "Inter", sans-serif;
+        font-weight: 500;
+        font-size: 7.5pt;
+        letter-spacing: 1.1pt;
+        text-transform: uppercase;
+      }
+
+      .display {
+        font-family: "Instrument Serif", serif;
+        font-weight: 400;
+        line-height: 0.96;
+        letter-spacing: -0.6pt;
+      }
+
+      .body {
+        font-size: 9.4pt;
+        line-height: 15.5pt;
+        letter-spacing: -0.2pt;
+      }
+
+      .rule {
+        border-top: 0.35pt solid var(--stone);
+      }
+
+      img {
+        display: block;
+      }
+
+      /* cover */
+      .cover img.hero {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .cover .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.84) 0%,
+          rgba(0, 0, 0, 0.4) 38%,
+          rgba(0, 0, 0, 0.22) 62%,
+          rgba(0, 0, 0, 0.62) 100%
+        );
+      }
+      .cover .top {
+        position: absolute;
+        top: 16mm;
+        left: 22mm;
+        right: 22mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        color: var(--paper);
+      }
+      .cover .bottom {
+        position: absolute;
+        left: 22mm;
+        right: 22mm;
+        bottom: 18mm;
+        color: var(--paper);
+      }
+      .cover h1 {
+        font-size: 54pt;
+        margin: 5mm 0 0;
+        max-width: 150mm;
+      }
+      .cover .facts {
+        display: flex;
+        gap: 8mm;
+        margin: 9mm 0 0;
+        padding-top: 5mm;
+        border-top: 0.4pt solid rgba(247, 241, 229, 0.42);
+      }
+      .cover .facts dt {
+        font-size: 6.6pt;
+        letter-spacing: 0.9pt;
+        text-transform: uppercase;
+        opacity: 0.68;
+        margin-bottom: 1.5mm;
+      }
+      .cover .facts dd {
+        margin: 0;
+        font-size: 8.6pt;
+        letter-spacing: 0.4pt;
+        text-transform: uppercase;
+      }
+
+      /* section furniture */
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-top: 18mm;
+      }
+      .label {
+        font-size: 7.2pt;
+        letter-spacing: 1pt;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .folio {
+        font-size: 7.2pt;
+        letter-spacing: 1pt;
+        color: var(--muted);
+      }
+
+      /* page 2 */
+      .lead {
+        font-size: 21pt;
+        line-height: 26pt;
+        letter-spacing: -0.5pt;
+        margin: 12mm 0 0;
+        font-family: "Instrument Serif", serif;
+        max-width: 150mm;
+      }
+      .two-col {
+        columns: 2;
+        column-gap: 10mm;
+        margin-top: 10mm;
+        color: var(--muted);
+      }
+      .two-col p {
+        margin: 0 0 4mm;
+        break-inside: avoid;
+      }
+      .band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 92mm;
+      }
+      .band img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* page 3 */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3mm;
+        margin-top: 10mm;
+      }
+      .grid figure {
+        margin: 0;
+      }
+      .grid img {
+        width: 100%;
+        height: 57mm;
+        object-fit: cover;
+      }
+      .grid figcaption {
+        margin-top: 1.8mm;
+        font-size: 6.4pt;
+        letter-spacing: 0.8pt;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* plans */
+      .plans {
+        display: grid;
+        gap: 6mm;
+        margin-top: 7mm;
+      }
+      .plans figure {
+        margin: 0;
+      }
+      .plans img {
+        display: block;
+        height: 92mm;
+        width: auto;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 0.35pt solid var(--stone);
+      }
+      .plans figcaption {
+        margin-top: 2.6mm;
+        font-size: 6.6pt;
+        letter-spacing: 0.8pt;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* page 4 */
+      .sand {
+        background: var(--sand);
+      }
+      .sand .label,
+      .sand .folio {
+        color: rgba(31, 22, 18, 0.62);
+      }
+      .amenities {
+        margin-top: 8mm;
+        border-top: 0.35pt solid rgba(31, 22, 18, 0.28);
+      }
+      .amenities div {
+        display: flex;
+        justify-content: space-between;
+        gap: 8mm;
+        padding: 3.2mm 0;
+        border-bottom: 0.35pt solid rgba(31, 22, 18, 0.28);
+      }
+      .amenities dt {
+        font-size: 10pt;
+        letter-spacing: -0.2pt;
+      }
+      .amenities dd {
+        margin: 0;
+        font-size: 8pt;
+        color: rgba(31, 22, 18, 0.66);
+        text-align: right;
+        max-width: 78mm;
+      }
+
+      /* page 5 */
+      .dark {
+        background: var(--black);
+        color: var(--paper);
+      }
+      .dark .label,
+      .dark .folio {
+        color: rgba(247, 241, 229, 0.5);
+      }
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9mm 12mm;
+        margin-top: 10mm;
+      }
+      .contact-grid .value {
+        font-size: 10.5pt;
+        color: var(--paper);
+        letter-spacing: -0.2pt;
+        margin-top: 1.5mm;
+      }
+      .wordmark {
+        font-family: "Instrument Serif", serif;
+        font-size: 47pt;
+        line-height: 0.94;
+        letter-spacing: -1pt;
+        color: rgba(247, 241, 229, 0.3);
+        white-space: nowrap;
+      }
+      .endband {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 44mm;
+        height: 88mm;
+      }
+      .endband img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .legal {
+        font-size: 6.2pt;
+        line-height: 9pt;
+        color: rgba(247, 241, 229, 0.42);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 1. cover -->
+    <section class="page cover">
+      <img class="hero" src="./img/vp005.jpg" alt="" />
+      <div class="scrim"></div>
+
+      <div class="top">
+        <svg width="13" height="30" viewBox="0 0 20 46" fill="none" stroke="currentColor" stroke-width="1.15">
+          <circle cx="10" cy="8.5" r="6.75" />
+          <circle cx="10" cy="8.5" r="2.1" />
+          <path d="M10 15.25V44" />
+          <path d="M10 29.5h5.5M10 35h5.5" />
+        </svg>
+        <div class="eyebrow" style="text-align: right">
+          The Only Standard<br />
+          <span style="opacity: 0.62">Marbella · Buyer's Advisory</span>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <p class="eyebrow" style="opacity: 0.86; margin: 0">
+          El Paraíso · New Golden Mile · Between Marbella and Estepona
+        </p>
+        <h1 class="display">Villa Paraíso</h1>
+
+        <dl class="facts">
+          <div><dt>Bedrooms</dt><dd>4</dd></div>
+          <div><dt>Bathrooms</dt><dd>4</dd></div>
+          <div><dt>Built</dt><dd>430 m²</dd></div>
+          <div><dt>Plot</dt><dd>2,100 m²</dd></div>
+          <div><dt>Price guide</dt><dd>€3,700,000</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. residence -->
+    <section class="page">
+      <div class="pad section-head">
+        <span class="label">The Residence</span>
+        <span class="folio">Villa Paraíso · Ref. VP-001</span>
+      </div>
+
+      <div class="pad">
+        <p class="lead">
+          Villa Paraíso is a contemporary four-bedroom home on a 2,100 m² plot in El Paraíso, at the end
+          of a quiet cul-de-sac in a private group of just seven homes. The large plot gives space and
+          privacy, and the location is hard to match on the New Golden Mile. The beach, restaurants,
+          schools and the tennis club are all within walking distance.
+        </p>
+
+        <div class="two-col body">
+          <p>
+            The villa has 430 m² of built area plus a basement. On the ground floor, the open-plan living
+            area and kitchen, with its island, open through full-height glass doors onto the pool terrace.
+            Beyond are a sunken outdoor lounge and a wide lawn lined with mature palms.
+          </p>
+          <p>
+            Three of the bedrooms are also on this level. The master suite takes up the first floor, with
+            sea views, a freestanding bath and a walk-in dressing room.
+          </p>
+          <p>
+            The 15-metre heated pool sits at the centre of the garden. The house also has air
+            conditioning, underfloor heating and a smart home system.
+          </p>
+        </div>
+
+        <div class="rule" style="margin-top: 8mm"></div>
+        <div style="display: flex; gap: 8mm; margin-top: 5mm">
+          <div style="flex: 1">
+            <div class="label" style="margin-bottom: 1.5mm">Bedrooms</div>
+            <div class="display" style="font-size: 20pt">4</div>
+          </div>
+          <div style="flex: 1">
+            <div class="label" style="margin-bottom: 1.5mm">Bathrooms</div>
+            <div class="display" style="font-size: 20pt">4</div>
+          </div>
+          <div style="flex: 1.2">
+            <div class="label" style="margin-bottom: 1.5mm">Built</div>
+            <div class="display" style="font-size: 20pt">430 m²</div>
+          </div>
+          <div style="flex: 1.2">
+            <div class="label" style="margin-bottom: 1.5mm">Plot</div>
+            <div class="display" style="font-size: 20pt">2,100 m²</div>
+          </div>
+          <div style="flex: 1.1">
+            <div class="label" style="margin-bottom: 1.5mm">Pool</div>
+            <div class="display" style="font-size: 20pt">15 m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="band">
+        <img src="./img/vp023.jpg" alt="" />
+      </div>
+    </section>
+
+    <!-- 3. plans -->
+    <section class="page">
+      <div class="pad section-head">
+        <span class="label">The Plans</span>
+        <span class="folio">3 of 6</span>
+      </div>
+
+      <div class="pad">
+        <h2 class="display" style="font-size: 33pt; margin: 10mm 0 0">Two levels</h2>
+
+        <p class="body" style="max-width: 128mm; margin-top: 5mm; color: var(--muted)">
+          The living spaces, the kitchen and three of the bedrooms sit on the ground floor, opening to
+          the pool terrace and the lawn. The master suite takes the whole of the first floor, with its
+          own terrace and roof terrace above.
+        </p>
+
+        <div class="plans">
+          <figure>
+            <img src="./img/floor-ground.jpg" alt="Ground floor plan" />
+            <figcaption>
+              Ground floor &mdash; living and dining, kitchen, three bedrooms, two bathrooms, entrance
+              hall, study, covered terrace and the pool
+            </figcaption>
+          </figure>
+          <figure>
+            <img src="./img/floor-first.jpg" alt="First floor plan" />
+            <figcaption>
+              First floor &mdash; master bedroom, dressing room, en-suite bathroom, terrace and roof
+              terrace
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. gallery -->
+    <section class="page">
+      <div class="pad section-head">
+        <span class="label">The Gallery</span>
+        <span class="folio">4 of 6</span>
+      </div>
+
+      <div class="pad">
+        <h2 class="display" style="font-size: 33pt; margin: 10mm 0 0">Thirty frames</h2>
+
+        <div class="grid">
+          <figure>
+            <img src="./img/vp014.jpg" alt="" />
+            <figcaption>Living &amp; dining</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp034.jpg" alt="" />
+            <figcaption>Kitchen</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp022.jpg" alt="" />
+            <figcaption>Master suite</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp024.jpg" alt="" />
+            <figcaption>Bathroom</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp011.jpg" alt="" />
+            <figcaption>Pool terrace</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp036.jpg" alt="" />
+            <figcaption>Kitchen &amp; dining</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp017.jpg" alt="" />
+            <figcaption>Guest bedroom</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp013.jpg" alt="" />
+            <figcaption>Pool &amp; palms</figcaption>
+          </figure>
+          <figure>
+            <img src="./img/vp009.jpg" alt="" />
+            <figcaption>The garden</figcaption>
+          </figure>
+        </div>
+
+        <div class="rule" style="margin-top: 9mm; padding-top: 5mm">
+          <p class="body" style="color: var(--muted); margin: 0; max-width: 150mm">
+            The full gallery — thirty photographs and a film of the residence — is available at
+            <strong style="font-weight: 500; color: var(--ink)">villaparaisomarbella.com</strong>. Private
+            viewings are arranged by appointment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. location -->
+    <section class="page sand">
+      <div class="pad section-head">
+        <span class="label">The Location</span>
+        <span class="folio">5 of 6</span>
+      </div>
+
+      <div class="pad">
+        <h2 class="display" style="font-size: 33pt; margin: 10mm 0 0">Between Marbella and Estepona</h2>
+
+        <p class="body" style="max-width: 132mm; margin-top: 6mm; color: rgba(31, 22, 18, 0.75)">
+          El Paraíso lies between Marbella and Estepona. Puerto Banús and Nueva Andalucía are five
+          minutes away, Marbella ten and Estepona twenty. An international school and a new tennis and
+          padel club are close by; the beach, restaurants, schools and the tennis club are all within
+          walking distance.
+        </p>
+
+        <dl class="amenities">
+          <div><dt>Puerto Banús · Nueva Andalucía</dt><dd>Five minutes away</dd></div>
+          <div><dt>Marbella</dt><dd>Ten minutes</dd></div>
+          <div><dt>Estepona</dt><dd>Twenty minutes</dd></div>
+          <div><dt>Beach &amp; restaurants</dt><dd>Within walking distance</dd></div>
+          <div><dt>Schools, cafés &amp; gyms</dt><dd>Within walking distance</dd></div>
+          <div><dt>International school · tennis &amp; padel</dt><dd>Close by</dd></div>
+        </dl>
+
+        <div style="display: flex; gap: 10mm; margin-top: 11mm">
+          <div style="flex: 1">
+            <div class="label">The New Golden Mile</div>
+          </div>
+          <div style="flex: 2">
+            <p class="body" style="margin: 0; color: rgba(31, 22, 18, 0.75)">
+              The stretch of coast between Marbella and Estepona, quieter than the Golden Mile and
+              within minutes of Puerto Banús — golf, international schools and the beach on the
+              doorstep, with the resort life of both towns close at hand.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="band" style="height: 86mm">
+        <img src="./img/vp007.jpg" alt="" />
+      </div>
+    </section>
+
+    <!-- 6. contact -->
+    <section class="page dark">
+      <div class="pad section-head">
+        <span class="label">Private Viewings</span>
+        <span class="folio">6 of 6</span>
+      </div>
+
+      <div class="pad">
+        <h2 class="display" style="font-size: 38pt; margin: 12mm 0 0; color: var(--paper)">
+          Arrange a viewing
+        </h2>
+
+        <p class="body" style="max-width: 120mm; margin-top: 7mm; color: rgba(247, 241, 229, 0.66)">
+          Viewings are by appointment only. Tell us when you are in Marbella and we will arrange access
+          with the owner's representative.
+        </p>
+
+        <div class="contact-grid">
+          <div>
+            <div class="label">Enquiries</div>
+            <div class="value" style="font-size: 9.5pt; margin-top: 1.5mm">info@theonlystandard.co</div>
+          </div>
+          <div>
+            <div class="label">Website</div>
+            <div class="value">villaparaisomarbella.com</div>
+          </div>
+          <div>
+            <div class="label">Reference</div>
+            <div class="value">VP-001</div>
+          </div>
+          <div>
+            <div class="label">Price guide</div>
+            <div class="value">€3,700,000</div>
+          </div>
+          <div>
+            <div class="label">Presented by</div>
+            <div class="value">The Only Standard</div>
+          </div>
+          <div>
+            <div class="label">Catalogue</div>
+            <div class="value">thepropertvault.com</div>
+          </div>
+        </div>
+
+        <div class="rule" style="border-color: rgba(247, 241, 229, 0.22); margin-top: 12mm"></div>
+
+        <p class="legal" style="margin-top: 5mm; max-width: 150mm">
+          Particulars are prepared for guidance only and do not form part of any offer or contract. All
+          areas, measurements and distances are approximate. Photographs show the property at the time of
+          marketing. The guide price is indicative and subject to confirmation with the vendor.
+        </p>
+      </div>
+
+      <div class="endband">
+        <img src="./img/vp010.jpg" alt="" />
+      </div>
+
+      <div style="position: absolute; left: 22mm; right: 22mm; bottom: 16mm">
+        <div class="wordmark">Villa Paraíso</div>
+      </div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+import { floorPlans, planWidths } from "../data/property";
+
+const planSrcset = (slug: string) => planWidths.map((w) => `/media/${slug}-${w}.webp ${w}w`).join(", ");
+---
+
+<section aria-label="Floor plans" class="bg-paper pb-16 lg:pb-28">
+  <div class="shell grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+    <div class="lg:col-span-3">
+      <p class="t-label-m text-muted lg:sticky lg:top-28" data-reveal>Floor plans</p>
+    </div>
+
+    <div class="lg:col-span-9">
+      <div data-reveal>
+        <p class="t-label-s text-right text-muted">Indicative</p>
+
+        <div class="mt-4 grid gap-px bg-stone sm:grid-cols-2">
+          {
+            floorPlans.map((plan) => (
+              <button
+                type="button"
+                class="group block bg-white text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                data-plan-src={`/media/${plan.slug}-3000.webp`}
+                data-plan-label={plan.label}
+                aria-label={`Enlarge the ${plan.label.toLowerCase()} plan`}
+              >
+                <img
+                  src={`/media/${plan.slug}-1500.webp`}
+                  srcset={planSrcset(plan.slug)}
+                  sizes="(min-width: 1024px) 30vw, 92vw"
+                  alt={plan.alt}
+                  width="1500"
+                  height="938"
+                  class="aspect-[16/10] w-full object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="flex items-center justify-between gap-3 border-t border-stone px-5 py-4">
+                  <span class="t-label-m">{plan.label}</span>
+                  <span class="t-label-s text-muted transition-colors group-hover:text-ink">View larger</span>
+                </span>
+              </button>
+            ))
+          }
+        </div>
+
+        <p class="t-label-s mt-4 text-muted">
+          Plans are indicative, prepared by the architect. Measurements are deemed highly reliable but
+          not guaranteed.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dialog
+  id="plan-viewer"
+  class="h-dvh w-screen max-w-none bg-transparent p-0 backdrop:bg-black"
+  aria-label="Floor plan viewer"
+>
+  <div class="flex h-full min-h-0 flex-col">
+    <div class="flex items-center justify-between px-5 py-4">
+      <p id="plan-viewer-label" class="t-label-s text-paper/70"></p>
+      <button type="button" id="plan-viewer-close" class="t-label-m text-paper/80 hover:text-paper">Close</button>
+    </div>
+    <div class="flex min-h-0 flex-1 items-center justify-center px-4 pb-6">
+      <img id="plan-viewer-img" src="" alt="" class="h-full w-full bg-white object-contain" />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const viewer = document.getElementById("plan-viewer") as HTMLDialogElement | null;
+
+  if (viewer) {
+    const image = document.getElementById("plan-viewer-img") as HTMLImageElement;
+    const label = document.getElementById("plan-viewer-label") as HTMLElement;
+
+    document.querySelectorAll<HTMLButtonElement>("[data-plan-src]").forEach((button) => {
+      button.addEventListener("click", () => {
+        image.src = button.dataset.planSrc ?? "";
+        image.alt = `${button.dataset.planLabel} plan`;
+        label.textContent = button.dataset.planLabel ?? "";
+        viewer.showModal();
+      });
+    });
+
+    document.getElementById("plan-viewer-close")?.addEventListener("click", () => viewer.close());
+    viewer.addEventListener("click", (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+  }
+</script>

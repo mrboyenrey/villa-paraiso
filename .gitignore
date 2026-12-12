@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+_source/
+*.log
+.DS_Store
+Thumbs.db
+
+print/img/
+listing/run-*.sh
+listing/probe.sh
+listing/verify*.sh
+listing/dist-deploy.sh
+listing/install-brochure.sh

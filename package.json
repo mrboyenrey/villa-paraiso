@@ -1,0 +1,24 @@
+{
+  "name": "villa-paraiso",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "images": "node scripts/optimise.mjs",
+    "plans": "node scripts/make-plans.mjs",
+    "listing": "node scripts/vault-listing.mjs",
+    "brochure": "node print/build.mjs",
+    "dev": "astro dev",
+    "build": "npm run images && npm run plans && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "astro": "^5.14.1",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.14"
+  },
+  "devDependencies": {
+    "pdf-to-img": "^7.0.2"
+  }
+}

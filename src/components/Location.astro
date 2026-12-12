@@ -1,0 +1,63 @@
+---
+import { amenities, property, media, srcset } from "../data/property";
+
+const mapUrl =
+  "https://www.google.com/maps/search/?api=1&query=El+Paraiso,+New+Golden+Mile,+Malaga";
+---
+
+<section id="location" class="bg-paper">
+  <div class="shell py-16 lg:py-28">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <p class="t-label-m mb-6 text-muted" data-reveal>The Location</p>
+        <h2 class="t-display-l font-display" data-reveal style="--reveal-delay:80ms">
+          Between Marbella and Estepona.
+        </h2>
+        <p class="t-body-l mt-8 max-w-[44ch] text-muted" data-reveal style="--reveal-delay:120ms">
+          {property.locationIntro}
+        </p>
+        <a
+          href={mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="t-button-m mt-8 inline-flex items-center gap-3 border-b border-ink pb-1 transition-opacity hover:opacity-60"
+          data-reveal
+          style="--reveal-delay:160ms"
+        >
+          View on map <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="lg:col-span-7">
+        <dl class="border-t border-stone">
+          {
+            amenities.map((item, i) => (
+              <div
+                class="flex flex-col gap-1 border-b border-stone py-5 md:flex-row md:items-baseline md:justify-between md:gap-8"
+                data-reveal
+                style={`--reveal-delay:${Math.min(i * 50, 250)}ms`}
+              >
+                <dt class="t-body-l">{item.name}</dt>
+                <dd class="t-body-s text-muted md:max-w-[34ch] md:text-right">{item.detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+
+    <figure class="mt-16 lg:mt-24" data-reveal>
+      <img
+        src={media("vp007", 2000)}
+        srcset={srcset("vp007")}
+        sizes="(min-width: 1440px) 1328px, 100vw"
+        alt="Aerial view over El Paraíso toward the coast between Marbella and Estepona"
+        width="2000"
+        height="1333"
+        class="h-[46vw] max-h-[620px] w-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </figure>
+  </div>
+</section>
