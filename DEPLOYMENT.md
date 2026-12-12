@@ -3,10 +3,10 @@
 Static site, served by the Caddy container on the PropertyVault VPS.
 No database, no application container, no cron.
 
-> **Status:** the domain has no DNS record yet (NXDOMAIN as of 12 Dec 2026).
-> Nothing can be served on it until the registrar's nameservers point at
-> Cloudflare and `A` records exist for `@` and `www` → `168.231.115.19`.
-> Staging is not provisioned either — see *Staging* below.
+> **Status:** live since 12 Dec 2026. Cloudflare proxies both hostnames to
+> `168.231.115.19`; Caddy holds Let's Encrypt certificates for the apex and
+> `www` and serves the build from `/srv/sites/villaparaisomarbella.com`.
+> Staging is not provisioned yet — see *Staging* below.
 
 ## Where things live
 
