@@ -4,7 +4,7 @@ Static site, served by the Caddy container on the PropertyVault VPS.
 No database, no application container, no cron.
 
 > **Status:** live since 12 Dec 2026. Cloudflare proxies both hostnames to
-> `168.231.115.19`; Caddy holds Let's Encrypt certificates for the apex and
+> `<your-server-ip>`; Caddy holds Let's Encrypt certificates for the apex and
 > `www` and serves the build from `/srv/sites/villaparaisomarbella.com`.
 > Staging is not provisioned yet — see *Staging* below.
 
@@ -18,7 +18,7 @@ No database, no application container, no cron.
 | Mount inside Caddy | `/srv/sites/villaparaisomarbella.com` (read-only) |
 | Caddy config | `/srv/propertyvault/docker/caddy/Caddyfile` |
 | Backups | `/root/propertyvault-backup/` |
-| SSH alias | `pvps` → `root@168.231.115.19` |
+| SSH alias | `pvps` → `root@<your-server-ip>` (alias kept in your local `~/.ssh/config`) |
 
 ## Build
 
@@ -34,7 +34,7 @@ npm run build        # re-encodes images and plans, then astro build
 ## Prepare the host (first release only)
 
 1. **DNS** — at the registrar: nameservers → Cloudflare. Then in Cloudflare:
-   `A @` and `A www` → `168.231.115.19`, both proxied.
+   `A @` and `A www` → `<your-server-ip>`, both proxied.
 2. **Origin directory**
    `ssh pvps 'mkdir -p /srv/propertyvault/sites/villaparaisomarbella.com'`
 3. **Caddy block** — add to `/srv/propertyvault/docker/caddy/Caddyfile`,
@@ -118,7 +118,7 @@ docker exec propertyvault_caddy caddy hash-password --plaintext 'new-password'
 then replace the hash in the `basic_auth` block and
 `docker restart propertyvault_caddy`.
 
-Staging needs its own `A` record (`staging` → `168.231.115.19`, proxied)
+Staging needs its own `A` record (`staging` → `<your-server-ip>`, proxied)
 before Caddy can obtain a certificate. `site:` in `astro.config.mjs` stays
 pointing at production so canonicals are correct on both.
 
