@@ -92,9 +92,22 @@ import { gallery, categories, media, srcset } from "../data/property";
       <button
         type="button"
         id="lightbox-prev"
-        class="t-label-m absolute left-3 z-10 px-3 py-6 text-chalk/70 hover:text-chalk"
-        aria-label="Previous image">←</button
+        class="group absolute top-1/2 left-4 z-10 grid h-16 w-16 -translate-y-1/2 place-items-center rounded-full border border-chalk/30 bg-black/25 text-chalk/80 shadow-[0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition duration-300 ease-out hover:border-chalk/60 hover:bg-chalk/10 hover:text-chalk active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk/60 md:left-10 md:h-20 md:w-20"
+        aria-label="Previous image"
       >
+        <svg
+          class="h-6 w-6 transition-transform duration-300 ease-out group-hover:-translate-x-1 md:h-8 md:w-8"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14.5 5.5 8 12l6.5 6.5" />
+        </svg>
+      </button>
       <img
         id="lightbox-img"
         src=""
@@ -105,9 +118,22 @@ import { gallery, categories, media, srcset } from "../data/property";
       <button
         type="button"
         id="lightbox-next"
-        class="t-label-m absolute right-3 z-10 px-3 py-6 text-chalk/70 hover:text-chalk"
-        aria-label="Next image">→</button
+        class="group absolute top-1/2 right-4 z-10 grid h-16 w-16 -translate-y-1/2 place-items-center rounded-full border border-chalk/30 bg-black/25 text-chalk/80 shadow-[0_10px_40px_rgba(0,0,0,0.45)] backdrop-blur-md transition duration-300 ease-out hover:border-chalk/60 hover:bg-chalk/10 hover:text-chalk active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-chalk/60 md:right-10 md:h-20 md:w-20"
+        aria-label="Next image"
       >
+        <svg
+          class="h-6 w-6 transition-transform duration-300 ease-out group-hover:translate-x-1 md:h-8 md:w-8"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9.5 5.5 16 12l-6.5 6.5" />
+        </svg>
+      </button>
     </div>
 
     <p id="lightbox-caption" class="t-label-s px-5 pb-6 text-center text-chalk/60"></p>
@@ -151,6 +177,9 @@ import { gallery, categories, media, srcset } from "../data/property";
 
   const render = () => {
     const li = visible[current];
+    const single = visible.length < 2;
+    prevButton.style.display = single ? "none" : "";
+    nextButton.style.display = single ? "none" : "";
     if (!li) return;
     const thumb = li.querySelector("img") as HTMLImageElement;
     const large = thumb.src.replace(/-\d+\.webp$/, "-2000.webp");
@@ -175,8 +204,10 @@ import { gallery, categories, media, srcset } from "../data/property";
     dialog.showModal();
   });
 
-  document.getElementById("lightbox-prev")!.addEventListener("click", () => step(-1));
-  document.getElementById("lightbox-next")!.addEventListener("click", () => step(1));
+  const prevButton = document.getElementById("lightbox-prev") as HTMLButtonElement;
+  const nextButton = document.getElementById("lightbox-next") as HTMLButtonElement;
+  prevButton.addEventListener("click", () => step(-1));
+  nextButton.addEventListener("click", () => step(1));
   document.getElementById("lightbox-close")!.addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
