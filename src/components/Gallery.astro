@@ -43,10 +43,10 @@ import { gallery, categories, media, srcset } from "../data/property";
       <span id="gallery-count">{gallery.length}</span> photographs
     </p>
 
-    <ul id="gallery-grid" class="mt-px grid grid-cols-2 gap-px bg-stone md:grid-cols-3">
+    <ul id="gallery-grid" class="mt-px grid grid-cols-2 border-t border-l border-stone md:grid-cols-3">
       {
         gallery.map((item, i) => (
-          <li data-category={item.category} class="bg-paper">
+          <li data-category={item.category} class="border-r border-b border-stone bg-paper">
             <button
               type="button"
               class="group relative block w-full overflow-hidden"
