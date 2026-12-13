@@ -15,6 +15,7 @@ export const site = {
 export const property = {
   name: "Villa Paraíso",
   reference: "VP-001",
+  brochureFile: "brochure.pdf",
   schemaType: "House",
   propertyType: "Detached villa",
 

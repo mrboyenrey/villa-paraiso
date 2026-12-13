@@ -12,20 +12,23 @@ import { property, site } from "../data/property";
  * document without embedding a PDF viewer or shipping a second copy.
  */
 const dir = path.join(process.cwd(), "public", "media", "brochure");
-const file = "/media/brochure/brochure.pdf";
-const hasBrochure = existsSync(path.join(dir, "brochure.pdf"));
+const fileName = property.brochureFile;
+const file = `/media/brochure/${fileName}`;
+const stem = fileName.replace(/\.pdf$/i, "");
+const pagesDir = path.join(dir, stem);
+const hasBrochure = existsSync(path.join(dir, fileName));
 
-const pages = existsSync(dir)
-  ? readdirSync(dir)
+const pages = existsSync(pagesDir)
+  ? readdirSync(pagesDir)
       .filter((name) => /^page-\d+\.jpg$/.test(name))
       .sort((a, b) => Number(a.match(/\d+/)![0]) - Number(b.match(/\d+/)![0]))
   : [];
 
-const bytes = hasBrochure ? statSync(path.join(dir, "brochure.pdf")).size : 0;
+const bytes = hasBrochure ? statSync(path.join(dir, fileName)).size : 0;
 const sizeLabel = bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
 
 const title = `The Brochure — ${property.name} | ${property.development}, ${property.town}`;
-const description = `Download the ${property.name} brochure: ${pages.length} pages covering the residence, the layout and the location at ${property.development}, ${property.town}.`;
+const description = `Download the ${property.name} brochure: ${pages.length} pages, set out as printed, for ${property.development}, ${property.town}.`;
 ---
 
 <Base title={title} description={description}>
@@ -49,8 +52,7 @@ const description = `Download the ${property.name} brochure: ${pages.length} pag
           </div>
 
           <p class="t-body-m max-w-[38ch] text-muted" data-reveal style="--reveal-delay:140ms">
-            The full document, {pages.length} pages set out exactly as it is printed — the residence,
-            the layout and the location.
+            The full document, {pages.length} pages set out exactly as it is printed.
           </p>
         </div>
 
@@ -98,7 +100,7 @@ const description = `Download the ${property.name} brochure: ${pages.length} pag
                 <li class="border border-stone bg-paper" data-reveal style={`--reveal-delay:${i * 60}ms`}>
                   <a href={file} download class="group block" aria-label={`Download the brochure — page ${i + 1}`}>
                     <img
-                      src={`/media/brochure/${name}`}
+                      src={`/media/brochure/${stem}/${name}`}
                       alt={`${property.name} brochure, page ${i + 1} of ${pages.length}`}
                       width="1100"
                       height="1556"
