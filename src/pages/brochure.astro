@@ -1,0 +1,144 @@
+---
+import { existsSync, readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { property, site } from "../data/property";
+
+/**
+ * The brochure is copied to public/media/brochure/brochure.pdf and its pages
+ * rendered to page-N.jpg at build preparation time, so the page can show the
+ * document without embedding a PDF viewer or shipping a second copy.
+ */
+const dir = path.join(process.cwd(), "public", "media", "brochure");
+const file = "/media/brochure/brochure.pdf";
+const hasBrochure = existsSync(path.join(dir, "brochure.pdf"));
+
+const pages = existsSync(dir)
+  ? readdirSync(dir)
+      .filter((name) => /^page-\d+\.jpg$/.test(name))
+      .sort((a, b) => Number(a.match(/\d+/)![0]) - Number(b.match(/\d+/)![0]))
+  : [];
+
+const bytes = hasBrochure ? statSync(path.join(dir, "brochure.pdf")).size : 0;
+const sizeLabel = bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+
+const title = `The Brochure — ${property.name} | ${property.development}, ${property.town}`;
+const description = `Download the ${property.name} brochure: ${pages.length} pages covering the residence, the layout and the location at ${property.development}, ${property.town}.`;
+---
+
+<Base title={title} description={description}>
+  <Nav />
+
+  <main id="main" class="pt-[var(--nav-h)]">
+    <section class="bg-paper py-16 lg:py-24">
+      <div class="shell">
+        <div
+          class="flex flex-col gap-8 border-b border-stone pb-10 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div>
+            <p class="t-label-m text-muted" data-reveal>The Brochure</p>
+            <h1
+              class="t-display-l mt-4 max-w-[20ch] font-display"
+              data-reveal
+              style="--reveal-delay:80ms"
+            >
+              {property.name}
+            </h1>
+          </div>
+
+          <p class="t-body-m max-w-[38ch] text-muted" data-reveal style="--reveal-delay:140ms">
+            The full document, {pages.length} pages set out exactly as it is printed — the residence,
+            the layout and the location.
+          </p>
+        </div>
+
+        {
+          hasBrochure && (
+            <div
+              class="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between"
+              data-reveal
+            >
+              <a
+                href={file}
+                download
+                class="t-button-s inline-flex items-center gap-3 border border-ink bg-ink px-7 py-4 text-paper transition-colors hover:bg-transparent hover:text-ink"
+              >
+                Download the brochure
+                <svg
+                  class="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" />
+                </svg>
+              </a>
+
+              <p class="t-label-s text-muted">
+                PDF &middot; {sizeLabel} &middot; {pages.length} pages
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      pages.length > 0 && (
+        <section aria-label="Brochure pages" class="bg-paper pb-16 lg:pb-24">
+          <div class="shell">
+            <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {pages.map((name, i) => (
+                <li class="border border-stone bg-paper" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+                  <a href={file} download class="group block" aria-label={`Download the brochure — page ${i + 1}`}>
+                    <img
+                      src={`/media/brochure/${name}`}
+                      alt={`${property.name} brochure, page ${i + 1} of ${pages.length}`}
+                      width="1100"
+                      height="1556"
+                      class="block w-full transition-opacity duration-300 group-hover:opacity-90"
+                      loading={i < 3 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                    <div class="flex items-center justify-between border-t border-stone px-4 py-3">
+                      <span class="t-label-s text-muted">Page {i + 1}</span>
+                      <span class="t-label-s text-muted opacity-0 transition-opacity group-hover:opacity-100">
+                        Download &darr;
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="bg-paper pb-16 lg:pb-24">
+      <div class="shell flex flex-wrap items-center gap-6 border-t border-stone pt-10">
+        <a
+          href="/#gallery"
+          class="t-button-s border border-ink px-6 py-3 transition-colors hover:bg-ink hover:text-paper"
+        >
+          The Gallery
+        </a>
+        <a href="/#residence" class="t-label-m text-muted transition-colors hover:text-ink">
+          The Residence &rarr;
+        </a>
+        <a
+          href="/"
+          class="t-label-m ml-auto text-muted transition-colors hover:text-ink">Back to {site.name} &rarr;</a
+        >
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>
