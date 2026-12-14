@@ -15,6 +15,7 @@ export const site = {
 export const property = {
   name: "Villa Paraíso",
   reference: "VP-001",
+  filmFile: "tour.mp4",
   brochureFile: "brochure.pdf",
   schemaType: "House",
   propertyType: "Detached villa",
@@ -146,7 +147,7 @@ export const categories: GalleryCategory[] = [
   "Garden & exterior",
 ];
 
-/** Stills used by the film page until the property video arrives. */
+/** Stills used by the film section and page until the property video arrives. */
 export const filmStills = ["vp006", "vp014", "vp023", "vp034", "vp022", "vp036", "vp010"];
 
 /** Floor plans rasterised from the architect's PDFs (Integral, Sept & Dec 2026). */

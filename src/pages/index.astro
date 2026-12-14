@@ -5,6 +5,7 @@ import Hero from "../components/Hero.astro";
 import Intro from "../components/Intro.astro";
 import Feature from "../components/Feature.astro";
 import Gallery from "../components/Gallery.astro";
+import Film from "../components/Film.astro";
 import Detail from "../components/Detail.astro";
 import Plans from "../components/Plans.astro";
 import Location from "../components/Location.astro";
@@ -21,6 +22,36 @@ const title = `${property.name} — ${property.development}, ${property.complex}
     <Hero />
     <Intro />
     <Feature />
+
+    <section id="film" class="bg-paper pt-16 lg:pt-24">
+      <div class="shell">
+        <div
+          class="flex flex-col gap-8 border-b border-stone pb-8 lg:flex-row lg:items-end lg:justify-between"
+        >
+          <div>
+            <p class="t-label-m text-muted" data-reveal>The Film</p>
+            <h2
+              class="t-display-l mt-4 max-w-[18ch] font-display"
+              data-reveal
+              style="--reveal-delay:80ms"
+            >
+              A walk through the villa.
+            </h2>
+          </div>
+          <a
+            href="/video/"
+            class="t-label-m shrink-0 text-muted transition-colors hover:text-ink"
+            data-reveal
+            style="--reveal-delay:140ms">The full film &rarr;</a
+          >
+        </div>
+      </div>
+
+      <div class="shell mt-10 lg:mt-14" data-reveal style="--reveal-delay:120ms">
+        <Film preload="none" caption={false} />
+      </div>
+    </section>
+
     <Gallery />
     <Detail />
     <Location />

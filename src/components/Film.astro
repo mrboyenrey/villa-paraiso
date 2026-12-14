@@ -1,0 +1,140 @@
+---
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { property, media, srcset, filmStills, heroSlides, gallery } from "../data/property";
+interface Props {
+  /**
+   * "none" keeps the film off the network until the visitor presses play, which
+   * is what the main page needs: the film would otherwise compete with the
+   * photography on first load.
+   */
+  preload?: "none" | "metadata" | "auto";
+  caption?: boolean;
+}
+
+const { preload = "none", caption = true } = Astro.props;
+
+/**
+ * The film is looked up by name from the data file. Drop the file in at
+ * public/media/<filmFile> and every page that uses this component switches to
+ * the film on the next build. Until then the stills sequence carries it.
+ */
+const hasFilm = existsSync(path.join(process.cwd(), "public", "media", property.filmFile));
+
+const stills = filmStills.map((slug) => {
+  const match = [...gallery, ...heroSlides].find((item) => item.slug === slug);
+  return { slug, alt: match?.alt ?? property.name };
+});
+---
+
+<figure class="m-0">
+  {
+    hasFilm ? (
+      <video
+        class="block w-full bg-ink"
+        controls
+        playsinline
+        preload={preload}
+        poster={media(heroSlides[0].slug, 2000)}
+        width="1920"
+        height="1080"
+      >
+        <source src={`/media/${property.filmFile}`} type="video/mp4" />
+        <p class="t-body-m">
+          Your browser cannot play this film.{" "}
+          <a class="underline" href={`/media/${property.filmFile}`}>
+            Download it instead
+          </a>.
+        </p>
+      </video>
+    ) : (
+      <div
+        class="relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[16/9]"
+        aria-label={`Stills sequence of ${property.name}`}
+        role="img"
+      >
+        {stills.map((still, i) => (
+          <img
+            src={media(still.slug, 2000)}
+            srcset={srcset(still.slug, [1280, 2000, 2560])}
+            sizes="100vw"
+            alt={i === 0 ? still.alt : ""}
+            width="2000"
+            height="1125"
+            class:list={[
+              "film-still absolute inset-0 h-full w-full object-cover",
+              { "is-active": i === 0, "pan-b": i % 2 === 1 },
+            ]}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding={i === 0 ? "sync" : "async"}
+            aria-hidden={i === 0 ? "false" : "true"}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  {
+    caption && (
+      <figcaption class="t-label-s mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-muted">
+        <span>{property.locationLine}</span>
+        <span>
+          {property.bedrooms} bedrooms · {property.bathrooms} bathrooms
+        </span>
+        {!hasFilm && <span class="text-muted/70">Stills — the film is in production</span>}
+      </figcaption>
+    )
+  }
+</figure>
+
+<style>
+  .film-still {
+    opacity: 0;
+    transition: opacity 1500ms ease-in-out;
+    will-change: opacity, transform;
+    transform-origin: 50% 50%;
+  }
+  .film-still.pan-b {
+    transform-origin: 35% 45%;
+  }
+  .film-still.is-active {
+    opacity: 1;
+    animation: film-ken 7200ms ease-out forwards;
+  }
+  @keyframes film-ken {
+    from {
+      transform: scale(1.03);
+    }
+    to {
+      transform: scale(1.14);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .film-still {
+      transition: none;
+    }
+    .film-still.is-active {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const frames = Array.from(document.querySelectorAll<HTMLElement>(".film-still"));
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (frames.length > 1 && !reduced) {
+    let index = 0;
+    window.setInterval(() => {
+      frames[index].classList.remove("is-active");
+      frames[index].setAttribute("aria-hidden", "true");
+      index = (index + 1) % frames.length;
+      const frame = frames[index];
+      frame.classList.remove("is-active");
+      // Restart the zoom from its opening scale on every pass.
+      void frame.offsetWidth;
+      frame.classList.add("is-active");
+      frame.setAttribute("aria-hidden", "false");
+    }, 7400);
+  }
+</script>
