@@ -31,7 +31,7 @@ const payload = [
   {
     reference: "VP-001",
     title: "Villa Paraíso",
-    slug: "",
+    slug: "villa-paraiso",
     price: "3700000",
     location: "El Paraíso · New Golden Mile · Marbella",
     details: [
